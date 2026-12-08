@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Christmas Table — a five-minute game about who really pays tax, and why the rules decide.">
+<meta name="theme-color" content="#0b1517">
+<title>The Christmas Table</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ===================== THE ROOM ===================== -->
+  <section class="room" id="room" aria-label="The Christmas table">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="window" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="snow" aria-hidden="true"></div>
+
+    <div class="table-area">
+      <div class="places" id="places" aria-hidden="true"></div>
+      <div class="tabletop">
+        <div class="tabletop-edge"></div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- ===================== THE PANEL ===================== -->
+  <section class="panel" id="panel" role="main">
+    <div class="panel-inner" id="panelInner"></div>
+  </section>
+
+  <!-- ===================== SOURCES DRAWER ===================== -->
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">Sources &amp; method</h2>
+        <button class="icon-btn" data-close-drawer aria-label="Close">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <!-- ===================== GUEST SHEET ===================== -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-backdrop" data-close-sheet></div>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+      <button class="icon-btn sheet-close" data-close-sheet aria-label="Close">&times;</button>
+      <h2 id="sheetName"></h2>
+      <p class="sheet-role" id="sheetRole"></p>
+      <p class="sheet-story" id="sheetStory"></p>
+      <dl class="sheet-facts" id="sheetFacts"></dl>
+      <p class="sheet-note">A fictional household, placed on the real UK distribution.</p>
+    </div>
+  </div>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/model.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

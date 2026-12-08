@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Christmas Table — redesign mockup</title>
+<style>
+  :root {
+    --ink: #f4ecdd;
+    --ink-soft: #b9c6c0;
+    --ink-mute: #8a9a94;
+    --gold: #e0a94e;
+    --gold-light: #ffd79a;
+    --gold-pale: #f6cf87;
+    --cool: #7f9aa3;
+    --night: #08110f;
+    --line: rgba(255,255,255,0.1);
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #050b0c;
+    color: var(--ink);
+    font-family: var(--sans);
+    display: flex;
+    justify-content: center;
+    padding: 18px 12px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: 100%; max-width: 410px; }
+
+  .mockflag {
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid rgba(224,169,78,0.4);
+    display: inline-block; padding: 4px 8px; border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .nav button {
+    font: 600 11px/1 var(--sans);
+    color: var(--ink-soft);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 7px 11px;
+    cursor: pointer;
+  }
+  .nav button.is-on { color: #2a1c08; background: var(--gold); border-color: var(--gold); }
+
+  .phone {
+    position: relative;
+    background: radial-gradient(120% 80% at 50% 0%, #12211f 0%, #0a1516 45%, #060e0f 100%);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 24px;
+    padding: 26px 20px 30px;
+    min-height: 720px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+
+  .screen[hidden] { display: none; }
+  .progress { height: 2px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-bottom: 18px; }
+  .progress span { display: block; height: 100%; background: var(--gold); border-radius: 2px; }
+
+  .eyebrow {
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin: 0 0 12px;
+  }
+  h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.12; margin: 0 0 10px; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 27px; }
+  p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+  p strong { color: var(--ink); font-weight: 600; }
+  .small { font-size: 12px; color: var(--ink-mute); }
+  .lede { font-size: 16px; color: var(--ink); }
+
+  .btn {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    font: 600 14px/1 var(--sans); color: #2a1c08;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    border: 0; border-radius: 10px; padding: 15px; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(224,169,78,0.18);
+    margin-top: 18px;
+  }
+  .btn--ghost {
+    background: transparent; color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.16); box-shadow: none;
+  }
+
+  /* ---- table cards ---- */
+  .table-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 22px 0 8px; }
+  .place {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 10px 6px 12px;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+  }
+  .place .name { font: 600 11px/1 var(--sans); letter-spacing: 0.06em; color: var(--ink); }
+  .place .role { font-size: 9px; line-height: 1.2; color: var(--ink-mute); min-height: 22px; }
+  .place .src {
+    font-size: 8px; letter-spacing: 0.02em; color: var(--gold-pale);
+    background: rgba(224,169,78,0.12); border-radius: 100px; padding: 3px 5px;
+    line-height: 1.15;
+  }
+
+  .candle { position: relative; width: 12px; height: 46px; display: flex; align-items: flex-end; justify-content: center; margin-top: 2px; }
+  .candle .wax {
+    width: 9px; height: 100%; border-radius: 2px 2px 1px 1px;
+    background: linear-gradient(180deg, #f8ecd2, #d8bd92);
+    opacity: 0.5;
+  }
+  .candle .flame {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    width: 8px; height: 13px;
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    background: radial-gradient(circle at 50% 72%, #fff4c8, #ffb54a 62%, #ff8a1e);
+    box-shadow: 0 0 12px 4px rgba(255,170,70,0.45);
+  }
+  .candle.is-cold .wax { background: linear-gradient(180deg, #b9c6c0, #6f8890); opacity: 0.35; }
+  .candle.is-cold .flame { display: none; }
+
+  /* ---- guess rows ---- */
+  .guess { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+  .grow {
+    display: grid; grid-template-columns: 1fr auto; align-items: center;
+    gap: 4px 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .grow .who { font: 600 13px/1.2 var(--sans); color: var(--ink); }
+  .grow .who span { display: block; font-weight: 400; font-size: 10.5px; color: var(--ink-mute); margin-top: 2px; }
+  .grow .val { font-family: var(--serif); font-size: 19px; color: var(--gold-pale); text-align: right; }
+  .grow input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--gold); margin: 4px 0 0; }
+
+  /* ---- results ---- */
+  .res-head, .res {
+    display: grid; grid-template-columns: 1fr 64px 64px; gap: 6px; align-items: baseline;
+  }
+  .res-head { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); padding-bottom: 4px; }
+  .res-head span:not(:first-child), .res-you, .res-val { text-align: right; }
+  .res { padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.055); }
+  .res-name { font: 600 13px/1.2 var(--sans); }
+  .res-name span { display: block; font-weight: 400; font-size: 10px; color: var(--ink-mute); margin-top: 2px; }
+  .res-you { font-family: var(--serif); font-size: 17px; color: var(--ink-soft); }
+  .res-val { font-family: var(--serif); font-size: 17px; color: var(--gold-pale); }
+
+  /* ---- gap bars ---- */
+  .bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; height: 190px; margin: 18px 0 4px; }
+  .bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .bar .stack { width: 100%; max-width: 54px; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 5px 5px 0 0; overflow: hidden; }
+  .bar .seg { width: 100%; }
+  .bar .seg.it { background: linear-gradient(180deg, #f6cf87, #e0a94e); }
+  .bar .seg.ni { background: repeating-linear-gradient(45deg, #c98a3a, #c98a3a 4px, #e0a94e 4px, #e0a94e 8px); }
+  .bar .seg.cap { background: linear-gradient(180deg, #a9c3c9, #6f8f98); }
+  .bar .rate { font-family: var(--serif); font-size: 16px; color: var(--ink); margin-top: 8px; }
+  .bar .lbl { font-size: 10px; letter-spacing: 0.03em; color: var(--ink-soft); text-align: center; margin-top: 3px; line-height: 1.25; }
+  .bar .lbl em { display: block; font-style: normal; color: var(--ink-mute); font-size: 8.5px; margin-top: 2px; }
+
+  .bracket {
+    display: flex; align-items: center; gap: 8px;
+    margin: 4px 0 14px; font-size: 11px; color: var(--gold-pale);
+  }
+  .bracket .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(224,169,78,0.5), transparent); }
+
+  .insight {
+    border-left: 2px solid var(--gold);
+    padding: 2px 0 2px 14px; margin: 12px 0;
+  }
+  .insight p { font-family: var(--serif); font-size: 17px; line-height: 1.32; color: var(--ink); margin: 0; }
+
+  .note {
+    font-size: 10.5px; line-height: 1.45; color: var(--ink-mute);
+    border-top: 1px solid rgba(255,255,255,0.07); padding-top: 10px; margin-top: 14px;
+  }
+
+  /* ---- ghost rows ---- */
+  .ghost { display: flex; flex-direction: column; gap: 0; margin-top: 12px; }
+  .grow-ghost { display: grid; grid-template-columns: 92px 1fr 50px; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+  .grow-ghost .nm { font: 600 12px/1.2 var(--sans); }
+  .grow-ghost .nm span { display: block; font-weight: 400; font-size: 9.5px; color: var(--ink-mute); }
+  .grow-ghost .candles { display: flex; gap: 9px; align-items: flex-end; height: 80px; }
+  .grow-ghost .candle { margin-top: 0; width: 14px; }
+  .grow-ghost .candle .wax { width: 12px; height: 100%; }
+  .grow-ghost .candle.ghost .wax {
+    background: transparent;
+    border: 2px dashed rgba(185,198,192,0.72);
+    border-radius: 4px;
+  }
+  .grow-ghost .candle.ghost .flame { display: none; }
+  .grow-ghost .gap { font-family: var(--serif); font-size: 15px; color: var(--gold-pale); text-align: right; }
+
+  /* ---- levers ---- */
+  .lever {
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+    padding: 13px; margin-top: 10px; display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(255,255,255,0.025);
+  }
+  .lever.is-on { border-color: rgba(224,169,78,0.55); background: rgba(224,169,78,0.07); }
+  .lever .txt { flex: 1; }
+  .lever .ttl { font: 600 13.5px/1.25 var(--sans); color: var(--ink); }
+  .lever .dsc { font-size: 11px; line-height: 1.4; color: var(--ink-mute); margin-top: 3px; }
+  .switch { width: 40px; height: 23px; border-radius: 100px; background: rgba(255,255,255,0.16); position: relative; flex: none; margin-top: 1px; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+  .lever.is-on .switch { background: var(--gold); }
+  .lever.is-on .switch::after { transform: translateX(17px); }
+
+  /* ---- sources ---- */
+  .src-list { display: flex; flex-direction: column; gap: 0; margin-top: 14px; }
+  .src { padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.07); text-decoration: none; display: block; }
+  .src .org { font: 600 11px/1.2 var(--sans); color: var(--gold-pale); letter-spacing: 0.04em; }
+  .src .ti { font-size: 12px; line-height: 1.35; color: var(--ink-soft); margin-top: 2px; }
+  .src .dt { font-size: 10px; color: var(--ink-mute); margin-top: 2px; }
+
+  .credit { font-size: 10.5px; line-height: 1.5; color: var(--ink-mute); margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mockflag">Design mockup — not the live build</div>
+  <div class="nav" id="nav"></div>
+
+  <div class="phone">
+
+    <!-- ================= 0. TABLE ================= -->
+    <section class="screen" data-screen="table">
+      <div class="progress"><span style="width:8%"></span></div>
+      <p class="eyebrow">A 4-minute game</p>
+      <h1>The Christmas Table</h1>
+      <p class="lede">Five guests. Five ways of earning. One question: who really pays?</p>
+      <p class="small">Each guest's money comes from a different place. That label decides their tax.</p>
+
+      <div class="table-row">
+        <div class="place">
+          <div class="name">ADA</div>
+          <div class="role">care worker</div>
+          <div class="src">wages</div>
+          <div class="candle is-cold"><div class="wax"></div></div>
+        </div>
+        <div class="place">
+          <div class="name">SAM</div>
+          <div class="role">teacher</div>
+          <div class="src">wages</div>
+          <div class="candle is-cold"><div class="wax"></div></div>
+        </div>
+        <div class="place">
+          <div class="name">MAREK</div>
+          <div class="role">shop owner</div>
+          <div class="src">salary + dividends</div>
+          <div class="candle is-cold"><div class="wax"></div></div>
+        </div>
+        <div class="place">
+          <div class="name">FIONA</div>
+          <div class="role">landlord</div>
+          <div class="src">rent + gains</div>
+          <div class="candle is-cold"><div class="wax"></div></div>
+        </div>
+        <div class="place">
+          <div class="name">CHARLES</div>
+          <div class="role">financier</div>
+          <div class="src">salary + gains</div>
+          <div class="candle is-cold"><div class="wax"></div></div>
+        </div>
+      </div>
+
+      <p class="note">The guests are fictional. Their incomes sit on the real UK distribution and every published figure is sourced at the end.</p>
+      <button class="btn">Take a seat</button>
+    </section>
+
+    <!-- ================= 1. GUESS ================= -->
+    <section class="screen" data-screen="guess" hidden>
+      <div class="progress"><span style="width:28%"></span></div>
+      <p class="eyebrow">Your turn</p>
+      <h2>Guess their tax rate</h2>
+      <p>You know where each guest's money comes from. Guess what share goes in tax.</p>
+
+      <div class="guess">
+        <div class="grow">
+          <div class="who">Ada <span>Care worker · wages · £14k</span></div>
+          <div class="val">5%</div>
+          <input type="range" min="0" max="60" value="5" disabled>
+        </div>
+        <div class="grow">
+          <div class="who">Sam <span>Teacher · wages · £38k</span></div>
+          <div class="val">20%</div>
+          <input type="range" min="0" max="60" value="20" disabled>
+        </div>
+        <div class="grow">
+          <div class="who">Marek <span>Shop owner · salary + dividends · £87k</span></div>
+          <div class="val">30%</div>
+          <input type="range" min="0" max="60" value="30" disabled>
+        </div>
+        <div class="grow">
+          <div class="who">Fiona <span>Landlord · rent + gains · £330k</span></div>
+          <div class="val">40%</div>
+          <input type="range" min="0" max="60" value="40" disabled>
+        </div>
+        <div class="grow">
+          <div class="who">Charles <span>Financier · salary + gains · £4.5m</span></div>
+          <div class="val">45%</div>
+          <input type="range" min="0" max="60" value="45" disabled>
+        </div>
+      </div>
+
+      <p class="small" style="margin-top:12px">Drag each slider to your guess. Tap a name to meet them.</p>
+      <button class="btn">Light the candles</button>
+    </section>
+
+    <!-- ================= 2. REVEAL ================= -->
+    <section class="screen" data-screen="reveal" hidden>
+      <div class="progress"><span style="width:48%"></span></div>
+      <p class="eyebrow">The candles</p>
+      <h2>Their real rates</h2>
+      <p>Same money, different label. Watch where the rate falls.</p>
+
+      <div class="res-head"><span>Guest</span><span>pays</span><span>if wages</span></div>
+      <div class="res"><div class="res-name">Ada<span>care worker · wages</span></div><div class="res-you">2.9%</div><div class="res-val">2.9%</div></div>
+      <div class="res"><div class="res-name">Sam<span>teacher · wages</span></div><div class="res-you">18.7%</div><div class="res-val">18.7%</div></div>
+      <div class="res"><div class="res-name">Marek<span>shop owner · salary + dividends</span></div><div class="res-you">25.4%</div><div class="res-val">29.9%</div></div>
+      <div class="res"><div class="res-name">Fiona<span>landlord · rent + gains</span></div><div class="res-you">31.2%</div><div class="res-val">43.6%</div></div>
+      <div class="res"><div class="res-name">Charles<span>financier · salary + gains</span></div><div class="res-you">26.3%</div><div class="res-val">46.8%</div></div>
+
+      <div class="insight"><p>Charles earns 321 times Ada's income. As a share, he still pays less than Fiona.</p></div>
+      <p class="small">Because most of his money is capital gains, taxed at 24% — not wages at 47%.</p>
+      <button class="btn">But why?</button>
+    </section>
+
+    <!-- ================= 3. THE GAP ================= -->
+    <section class="screen" data-screen="gap" hidden>
+      <div class="progress"><span style="width:62%"></span></div>
+      <p class="eyebrow">The same income</p>
+      <h2>Same money. Different label.</h2>
+      <p>Take the next £1 someone earns at the top rate. What it is called decides what it pays.</p>
+
+      <div class="bars">
+        <div class="bar">
+          <div class="stack" style="height:100%"><div class="seg it" style="height:95.7%"></div><div class="seg ni" style="height:4.3%"></div></div>
+          <div class="rate">47%</div>
+          <div class="lbl">Salary<em>45% tax + 2% NI</em></div>
+        </div>
+        <div class="bar">
+          <div class="stack" style="height:100%"><div class="seg it" style="height:100%"></div></div>
+          <div class="rate">45%</div>
+          <div class="lbl">Rent<em>45% tax, no NI</em></div>
+        </div>
+        <div class="bar">
+          <div class="stack" style="height:83.7%"><div class="seg cap" style="height:100%"></div></div>
+          <div class="rate">39.35%</div>
+          <div class="lbl">Dividends<em>dividend tax</em></div>
+        </div>
+        <div class="bar">
+          <div class="stack" style="height:51.1%"><div class="seg cap" style="height:100%"></div></div>
+          <div class="rate">24%</div>
+          <div class="lbl">Capital gains<em>CGT</em></div>
+        </div>
+      </div>
+
+      <div class="bracket"><span class="line"></span>23 points lower<span class="line"></span></div>
+
+      <div class="insight"><p>A salary pays 47p. The same pound as a capital gain pays 24p.</p></div>
+      <p class="note">Rates from GOV.UK, tax year 2026–27. National Insurance is charged on work, not on wealth. Illustrative of the top rate; averages differ by person.</p>
+      <button class="btn">What does that mean for the table?</button>
+    </section>
+
+    <!-- ================= 4. IF IT WERE ALL WAGES ================= -->
+    <section class="screen" data-screen="ghost" hidden>
+      <div class="progress"><span style="width:74%"></span></div>
+      <p class="eyebrow">The counterfactual</p>
+      <h2>If it were all wages</h2>
+      <p>The dashed candle is the same money, every pound taxed like a salary.</p>
+
+      <div class="ghost">
+        <div class="grow-ghost">
+          <div class="nm">Ada<span>wages</span></div>
+          <div class="candles"><div class="candle" style="height:12px"><div class="wax"></div><div class="flame"></div></div></div>
+          <div class="gap">0</div>
+        </div>
+        <div class="grow-ghost">
+          <div class="nm">Sam<span>wages</span></div>
+          <div class="candles"><div class="candle" style="height:26px"><div class="wax"></div><div class="flame"></div></div></div>
+          <div class="gap">0</div>
+        </div>
+        <div class="grow-ghost">
+          <div class="nm">Marek<span>salary + dividends</span></div>
+          <div class="candles"><div class="candle" style="height:36px"><div class="wax"></div><div class="flame"></div></div><div class="candle ghost" style="height:42px"><div class="wax"></div></div></div>
+          <div class="gap">+4.5</div>
+        </div>
+        <div class="grow-ghost">
+          <div class="nm">Fiona<span>rent + gains</span></div>
+          <div class="candles"><div class="candle" style="height:44px"><div class="wax"></div><div class="flame"></div></div><div class="candle ghost" style="height:61px"><div class="wax"></div></div></div>
+          <div class="gap">+12.4</div>
+        </div>
+        <div class="grow-ghost">
+          <div class="nm">Charles<span>salary + gains</span></div>
+          <div class="candles"><div class="candle" style="height:37px"><div class="wax"></div><div class="flame"></div></div><div class="candle ghost" style="height:66px"><div class="wax"></div></div></div>
+          <div class="gap">+20.5</div>
+        </div>
+      </div>
+
+      <div class="insight"><p>The more of your income comes from wealth, the bigger the discount.</p></div>
+      <p class="small">Points of income. A gap of 20 means Charles pays 20p less in tax per £1 than if the same money were wages.</p>
+      <button class="btn">Change the rules</button>
+    </section>
+
+    <!-- ================= 5. LEVERS ================= -->
+    <section class="screen" data-screen="levers" hidden>
+      <div class="progress"><span style="width:88%"></span></div>
+      <p class="eyebrow">Your move</p>
+      <h2>Change the label</h2>
+      <p>Two real proposals. Neither invents a tax — both make wealth follow the rules of work.</p>
+
+      <div class="lever is-on">
+        <div class="txt">
+          <div class="ttl">Tax capital like income</div>
+          <div class="dsc">Dividends and gains taxed at wage rates. CenTax: +£19.7bn by 2029–30.</div>
+        </div>
+        <div class="switch"></div>
+      </div>
+
+      <div class="lever is-on">
+        <div class="txt">
+          <div class="ttl">Apply National Insurance to investment income</div>
+          <div class="dsc">Rent and dividends treated as earnings. CenTax: up to +£4bn.</div>
+        </div>
+        <div class="switch"></div>
+      </div>
+
+      <div class="insight" style="margin-top:16px"><p>Charles goes from 26.3% to 45.0%. His gap with a wage-earner falls from 20.5 points to 1.8.</p></div>
+      <p class="note">Both figures are CenTax modelled estimates, not guaranteed sums. The model omits reliefs, so it understates the current advantage.</p>
+      <button class="btn">See the point</button>
+    </section>
+
+    <!-- ================= 6. SOURCES ================= -->
+    <section class="screen" data-screen="sources" hidden>
+      <div class="progress"><span style="width:100%"></span></div>
+      <p class="eyebrow">The point</p>
+      <h2>The rules decide who pays.</h2>
+      <p>Not effort, not value, not even the size of the income — the <strong>label</strong> on the money.</p>
+      <p>That is a choice. And choices can change.</p>
+
+      <p class="eyebrow" style="margin-top:22px">References &amp; sources</p>
+      <div class="src-list">
+        <a class="src" href="https://www.gov.uk/income-tax-rates">
+          <div class="org">GOV.UK · HMRC</div>
+          <div class="ti">Income Tax rates and Personal Allowances, 2026–27</div>
+          <div class="dt">Accessed 8 December 2026</div>
+        </a>
+        <a class="src" href="https://www.gov.uk/tax-on-dividends">
+          <div class="org">GOV.UK · HMRC</div>
+          <div class="ti">Tax on dividends: rates and £500 allowance, 2026–27</div>
+          <div class="dt">Accessed 8 December 2026</div>
+        </a>
+        <a class="src" href="https://www.gov.uk/capital-gains-tax/rates">
+          <div class="org">GOV.UK · HMRC</div>
+          <div class="ti">Capital Gains Tax rates: 18% and 24%, £3,000 exempt amount</div>
+          <div class="dt">Accessed 8 December 2026</div>
+        </a>
+        <a class="src" href="https://www.gov.uk/national-insurance-rates-letters">
+          <div class="org">GOV.UK · HMRC</div>
+          <div class="ti">National Insurance rates: 8% and 2% employee contributions, 2026–27</div>
+          <div class="dt">Accessed 8 December 2026</div>
+        </a>
+        <a class="src" href="https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/totalwealthingreatbritain/april2020tomarch2022">
+          <div class="org">Office for National Statistics</div>
+          <div class="ti">Household total wealth in Great Britain, April 2020 to March 2022</div>
+          <div class="dt">24 January 2025</div>
+        </a>
+        <a class="src" href="https://centax.org.uk/news-release-one-in-ten-of-the-uks-highest-earners-pay-the-headline-tax-rate/">
+          <div class="org">CenTax</div>
+          <div class="ti">One in ten of the UK's highest earners pay the full headline rate of 47%</div>
+          <div class="dt">23 September 2026</div>
+        </a>
+        <a class="src" href="https://www.gov.uk/government/statistics/capital-gains-tax-statistics/capital-gains-tax-commentary--2">
+          <div class="org">HMRC</div>
+          <div class="ti">Capital Gains Tax statistics, 2024 to 2025</div>
+          <div class="dt">Updated 27 August 2026</div>
+        </a>
+      </div>
+
+      <p class="credit">The five guests are fictional illustrations placed on the real UK distribution. Every published figure is linked above. The tax rates are the statutory 2026–27 rates; the household figures are a simplified model, not a forecast.</p>
+
+      <button class="btn btn--ghost" style="margin-top:18px">Share the table</button>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  var names = [
+    ['table', 'Table'],
+    ['guess', 'Guess'],
+    ['reveal', 'Reveal'],
+    ['gap', 'The gap'],
+    ['ghost', 'If wages'],
+    ['levers', 'Levers'],
+    ['sources', 'Sources']
+  ];
+  var nav = document.getElementById('nav');
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+
+  names.forEach(function (n) {
+    var b = document.createElement('button');
+    b.textContent = n[1];
+    b.dataset.go = n[0];
+    if (n[0] === 'gap') b.classList.add('is-on');
+    nav.appendChild(b);
+  });
+
+  function show(id) {
+    if (!id || !document.querySelector('.screen[data-screen="' + id + '"]')) id = 'gap';
+    screens.forEach(function (s) { s.hidden = s.dataset.screen !== id; });
+    Array.prototype.forEach.call(nav.children, function (b) {
+      b.classList.toggle('is-on', b.dataset.go === id);
+    });
+    document.documentElement.scrollTop = 0;
+  }
+
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    location.hash = b.dataset.go;
+  });
+  window.addEventListener('hashchange', function () {
+    show(location.hash.slice(1));
+  });
+  show(location.hash.slice(1));
+</script>
+</body>
+</html>
